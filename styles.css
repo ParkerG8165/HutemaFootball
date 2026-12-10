@@ -154,17 +154,18 @@ svg {
    ========================================= */
 .home-page {
   min-height: 100dvh;
-  background: var(--cream);
+  padding-bottom: 0;
+  background: var(--black);
   position: relative;
   isolation: isolate;
 }
 
 .home-page .background-video {
   position: fixed;
-  top: 81px;
+  top: 0;
   left: 0;
   width: 100%;
-  height: calc(100dvh - 81px);
+  height: 100dvh;
   object-fit: cover;
   object-position: center;
   z-index: -1;
@@ -767,6 +768,124 @@ svg {
 }
 
 /* =========================================
+   CUSTOMIZER SAVE BUTTON & SAVED DESIGNS PANEL
+   ========================================= */
+.save-status-msg {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--teal);
+  text-align: center;
+}
+
+.saved-drawer {
+  margin-top: 18px;
+}
+
+.saved-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.saved-drawer-header h3 {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.view-locker-link {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.saved-empty-note {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: #555555;
+}
+
+.saved-empty-note a {
+  color: var(--teal);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.saved-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.saved-mini-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  background: var(--cream);
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+}
+
+.saved-mini-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.saved-mini-info strong {
+  font-size: 0.82rem;
+  color: var(--black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-mini-info span {
+  font-size: 0.72rem;
+  color: #444444;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.mini-load-btn {
+  padding: 4px 8px;
+  border: 1px solid var(--black);
+  border-radius: 4px;
+  background: var(--teal);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mini-del-btn {
+  padding: 4px 6px;
+  border: 1px solid #9b1c1c;
+  border-radius: 4px;
+  background: transparent;
+  color: #9b1c1c;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =========================================
    HUTEMA ACCOUNT DROPDOWN & AUTH PAGE
    ========================================= */
 .account-overlay {
@@ -989,6 +1108,10 @@ svg {
     padding-bottom: 135px;
   }
 
+  .home-page {
+    padding-bottom: 0;
+  }
+
   .site-header {
     height: 58px;
     min-height: 58px;
@@ -1024,8 +1147,8 @@ svg {
   }
 
   .home-page .background-video {
-    top: 58px;
-    height: calc(100dvh - 58px);
+    top: 0;
+    height: 100dvh;
   }
 
   .home-hero {

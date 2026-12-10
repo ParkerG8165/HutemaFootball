@@ -25,7 +25,7 @@
     return users[email] || null;
   }
 
-  // Expose helper globally so customizer.js can save designs
+  // Expose helper globally so save-designs.js can save designs
   window.HutemaAuth = {
     getCurrentUser,
     saveBootDesign(design) {
@@ -47,23 +47,46 @@
     }
   };
 
-  // Update index.html dropdown if user is already signed in
-  const dropdown = document.getElementById("account-dropdown");
-  const currentUser = getCurrentUser();
-  if (dropdown && currentUser) {
+  // Update the top-right Account Dropdown on index.html (or any page that has it)
+  function syncAccountDropdown() {
+    const dropdown = document.getElementById("account-dropdown");
+    const toggle = document.getElementById("account-toggle");
+    const user = getCurrentUser();
+
+    if (!dropdown || !user) return;
+
+    const count = (user.designs || []).length;
+    if (toggle) {
+      toggle.setAttribute("title", `Signed in as ${user.name}`);
+    }
+
     dropdown.innerHTML = `
       <section class="account-welcome">
-        <h2 id="account-heading">HI, ${currentUser.name.toUpperCase()}</h2>
-        <p>Signed in as ${currentUser.email}. You have ${(currentUser.designs || []).length} saved boot design(s).</p>
-        <a class="account-action account-action-primary" href="account.html">MY SAVED DESIGNS</a>
+        <h2 id="account-heading">SIGNED IN AS ${user.name.toUpperCase()}</h2>
+        <p>
+          You are logged in (${user.email}) with <strong>${count}</strong> saved boot design${count === 1 ? "" : "s"}.
+        </p>
+        <a class="account-action account-action-primary" href="account.html">
+          MY ACCOUNT &amp; SAVED DESIGNS
+        </a>
       </section>
+
       <hr class="account-divider">
+
       <section class="account-register">
-        <button type="button" id="dropdown-logout-btn" class="account-action account-action-secondary" style="cursor:pointer;">
+        <h3>DONE FOR NOW?</h3>
+        <p>Sign out of your Hutema locker on this browser.</p>
+        <button
+          type="button"
+          id="dropdown-logout-btn"
+          class="account-action account-action-secondary"
+          style="cursor: pointer;"
+        >
           SIGN OUT
         </button>
       </section>
     `;
+
     const dropLogout = document.getElementById("dropdown-logout-btn");
     if (dropLogout) {
       dropLogout.addEventListener("click", () => {
@@ -72,6 +95,8 @@
       });
     }
   }
+
+  syncAccountDropdown();
 
   // Account page logic (only runs on account.html)
   const formsView = document.getElementById("auth-forms-view");
@@ -122,14 +147,16 @@
       grid.innerHTML = `
         <article class="info-card" style="grid-column: 1 / -1; text-align: center;">
           <h2>No Saved Boots Yet</h2>
-          <p class="card-body">Head to the Customizer to build your boot and click "Save Design to Account."</p>
+          <p class="card-body">Head to the Customizer to build your boot and click "Save Design."</p>
           <a class="card-link" href="customizer.html">Open Customizer →</a>
         </article>
       `;
       return;
     }
 
-    grid.innerHTML = designs.map((d) => `
+    grid.innerHTML = designs
+      .map(
+        (d) => `
       <article class="info-card">
         <span class="card-tag">Saved ${d.savedAt}</span>
         <h2>${d.upperTexture} / ${d.soleChoice}</h2>
@@ -142,7 +169,9 @@
           <button type="button" class="delete-design-btn" data-delete-id="${d.id}">Delete</button>
         </div>
       </article>
-    `).join("");
+    `
+      )
+      .join("");
 
     grid.querySelectorAll("[data-delete-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -165,9 +194,14 @@
     });
   }
 
-  // Check URL query (?mode=signup or ?mode=login)
-  const params = new URLSearchParams(window.location.search);
-  switchMode(params.get("mode") === "signup" ? "signup" : "login");
+  // Auto-show dashboard immediately if already signed in
+  const currentUser = getCurrentUser();
+  if (currentUser) {
+    renderDashboard(currentUser);
+  } else {
+    const params = new URLSearchParams(window.location.search);
+    switchMode(params.get("mode") === "signup" ? "signup" : "login");
+  }
 
   document.getElementById("switch-to-signup")?.addEventListener("click", (e) => {
     e.preventDefault();
@@ -219,9 +253,4 @@
     formsView.hidden = false;
     switchMode("login");
   });
-
-  // Auto-show dashboard if already signed in
-  if (currentUser) {
-    renderDashboard(currentUser);
-  }
 })();
