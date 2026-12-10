@@ -28,7 +28,7 @@ body {
 }
 
 body {
-  padding-bottom: 100px;
+  padding-bottom: 115px;
 }
 
 a {
@@ -77,10 +77,9 @@ svg {
 .site-header .brand-image,
 .logo .brand-image,
 .brand-image {
-  width: 68px;
-  height: 66px;
+  width: 60px;
+  height: 60px;
   object-fit: contain;
-  filter: brightness(0) invert(1) !important;
   opacity: 1 !important;
   visibility: visible !important;
 }
@@ -597,7 +596,7 @@ svg {
 }
 
 .picture-card {
-  min-height: 135px;
+  min-height: 125px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -607,6 +606,7 @@ svg {
   background: var(--teal);
   color: white;
   cursor: pointer;
+  text-align: left;
 }
 
 .picture-card:hover,
@@ -619,7 +619,8 @@ svg {
   align-self: center;
   margin: auto;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -627,6 +628,8 @@ svg {
 .picture-card small {
   color: #c7e8f2;
   font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .boot-preview {
@@ -644,7 +647,7 @@ svg {
 }
 
 .boot-preview p {
-  margin: 24px 0 0;
+  margin: 16px 0 0;
   color: #665d53;
   font-size: 0.82rem;
   font-weight: 700;
@@ -656,19 +659,19 @@ svg {
 .color-picker-area {
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid #d4c6b0;
 }
 
 .color-picker-area label {
   display: block;
   margin-bottom: 12px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
 }
 
 .color-value {
   color: var(--teal);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .color-swatches-grid {
@@ -682,7 +685,7 @@ svg {
   height: 34px;
   border-radius: 50%;
   border: 2px solid transparent;
-  outline: 1px solid #ccc;
+  outline: 1px solid #999;
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -742,8 +745,29 @@ svg {
   margin: 20px 0;
 }
 
+.save-design-btn {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 16px;
+  border: 2px solid var(--black);
+  border-radius: 24px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.92rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.save-design-btn:hover {
+  background: #f5c349;
+  transform: translateY(-1px);
+}
+
 /* =========================================
-   HUTEMA ACCOUNT DROPDOWN
+   HUTEMA ACCOUNT DROPDOWN & AUTH PAGE
    ========================================= */
 .account-overlay {
   position: fixed;
@@ -753,7 +777,8 @@ svg {
 }
 
 .account-overlay[hidden],
-.account-dropdown[hidden] {
+.account-dropdown[hidden],
+.auth-form[hidden] {
   display: none !important;
 }
 
@@ -842,22 +867,98 @@ svg {
   background: #dedede;
 }
 
-/* =========================================
-   SPOTIFY / RADIO-BRIDGE FLOATING PLAYER
-   ========================================= */
-#radio-bridge,
-.radio-bridge,
-[id*="spotify"],
-[class*="spotify"],
-[id*="radio-player"],
-[class*="radio-player"] {
-  position: fixed !important;
-  bottom: 12px !important;
-  right: 12px !important;
-  left: auto !important;
-  z-index: 35 !important;
-  max-width: calc(100vw - 24px) !important;
-  box-sizing: border-box !important;
+.auth-container {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.auth-card {
+  padding: 32px 28px;
+  background: #ffffff;
+  border: 2px solid var(--black);
+  border-radius: 14px;
+}
+
+.auth-message {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form label {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.auth-form input {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 2px solid var(--black);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.auth-submit {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.auth-switch-text {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #444444;
+}
+
+.auth-switch-text a {
+  color: var(--teal);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-secondary-btn {
+  padding: 14px 26px;
+  border: 2px solid var(--black);
+  border-radius: 29px;
+  background: #ffffff;
+  color: var(--black);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.saved-section-title {
+  margin: 0 0 22px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.delete-design-btn {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid #9b1c1c;
+  border-radius: 6px;
+  background: transparent;
+  color: #9b1c1c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 /* =========================================
@@ -885,7 +986,7 @@ svg {
 
 @media (max-width: 760px) {
   body {
-    padding-bottom: 130px;
+    padding-bottom: 135px;
   }
 
   .site-header {
@@ -990,7 +1091,7 @@ svg {
   }
 
   .boot-preview {
-    min-height: 220px;
+    min-height: 240px;
     order: -1;
   }
 
@@ -1030,21 +1131,6 @@ svg {
     width: min(340px, 100vw) !important;
     max-width: 100vw !important;
     padding: 22px;
-  }
-
-  #radio-bridge,
-  .radio-bridge,
-  [id*="spotify"],
-  [class*="spotify"],
-  [id*="radio-player"],
-  [class*="radio-player"] {
-    bottom: 8px !important;
-    right: 8px !important;
-    left: 8px !important;
-    width: auto !important;
-    max-width: calc(100vw - 16px) !important;
-    transform: scale(0.92);
-    transform-origin: bottom center;
   }
 }
 

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account | Hutema</title>
+  <link rel="stylesheet" href="styles.css">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZFGN548"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+</head>
+<body class="info-page">
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Hutema home">
+      <img class="brand-image" src="assets/hutema-logo-white.png" alt="Hutema">
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="main-line.html">Main Line</a>
+      <a href="customizer.html">Customize</a>
+      <a href="repurpose.html">Repurpose</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </header>
+
+  <main class="info-main">
+    <!-- SIGNED-OUT VIEW: LOG IN OR CREATE ACCOUNT (SEPARATE INTERFACES) -->
+    <section id="auth-forms-view" class="auth-container">
+      <div class="info-hero" style="margin-bottom: 32px;">
+        <span class="info-eyebrow">Hutema Locker Room</span>
+        <h1 id="auth-page-title">Log In</h1>
+        <p id="auth-page-subtitle" class="info-lead">
+          Sign in to access your saved custom boot designs.
+        </p>
+      </div>
+
+      <div class="auth-card">
+        <p id="auth-message" class="auth-message" hidden></p>
+
+        <!-- LOGIN FORM ONLY -->
+        <form id="login-form" class="auth-form">
+          <label for="login-email">Email Address</label>
+          <input id="login-email" type="email" required placeholder="player@hutema.com">
+
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" required placeholder="Enter your password">
+
+          <button type="submit" class="start-button auth-submit">Log In</button>
+
+          <p class="auth-switch-text">
+            New to Hutema? <a href="account.html?mode=signup" id="switch-to-signup">Create an account</a>
+          </p>
+        </form>
+
+        <!-- CREATE ACCOUNT FORM ONLY -->
+        <form id="signup-form" class="auth-form" hidden>
+          <label for="signup-name">Full Name</label>
+          <input id="signup-name" type="text" required placeholder="Paul Pogba">
+
+          <label for="signup-email">Email Address</label>
+          <input id="signup-email" type="email" required placeholder="player@hutema.com">
+
+          <label for="signup-password">Password</label>
+          <input id="signup-password" type="password" required minlength="6" placeholder="At least 6 characters">
+
+          <button type="submit" class="start-button auth-submit">Create Account</button>
+
+          <p class="auth-switch-text">
+            Already have an account? <a href="account.html?mode=login" id="switch-to-login">Log in</a>
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- SIGNED-IN DASHBOARD: SAVED DESIGNS -->
+    <section id="account-dashboard-view" hidden>
+      <div class="info-hero" style="margin-bottom: 36px;">
+        <span class="info-eyebrow">Player Locker</span>
+        <h1 id="dashboard-welcome">Welcome Back</h1>
+        <p id="dashboard-email" class="info-lead"></p>
+        <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a class="start-button info-cta" href="customizer.html">+ Build New Boot</a>
+          <button type="button" id="logout-btn" class="auth-secondary-btn">Sign Out</button>
+        </div>
+      </div>
+
+      <h2 class="saved-section-title">Your Saved Boot Designs</h2>
+      <div id="saved-designs-grid" class="info-grid three-col"></div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="radio-bridge.js"></script>
+</body>
+</html>
