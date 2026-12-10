@@ -25,29 +25,30 @@
     return users[email] || null;
   }
 
-  // Expose helper globally so save-designs.js can save designs
+  function saveBootDesign(design) {
+    const email = getCurrentUserEmail();
+    if (!email) return { ok: false, reason: "not_logged_in" };
+
+    const users = getUsers();
+    if (!users[email]) return { ok: false, reason: "not_logged_in" };
+
+    users[email].designs = users[email].designs || [];
+    users[email].designs.unshift({
+      id: Date.now().toString(),
+      savedAt: new Date().toLocaleDateString(),
+      ...design
+    });
+
+    saveUsers(users);
+    return { ok: true };
+  }
+
   window.HutemaAuth = {
     getCurrentUser,
-    saveBootDesign(design) {
-      const email = getCurrentUserEmail();
-      if (!email) return { ok: false, reason: "not_logged_in" };
-
-      const users = getUsers();
-      if (!users[email]) return { ok: false, reason: "not_logged_in" };
-
-      users[email].designs = users[email].designs || [];
-      users[email].designs.unshift({
-        id: Date.now().toString(),
-        savedAt: new Date().toLocaleDateString(),
-        ...design
-      });
-
-      saveUsers(users);
-      return { ok: true };
-    }
+    saveBootDesign
   };
 
-  // Update the top-right Account Dropdown on index.html (or any page that has it)
+  // 1. Sync top-right Account Dropdown (index.html)
   function syncAccountDropdown() {
     const dropdown = document.getElementById("account-dropdown");
     const toggle = document.getElementById("account-toggle");
@@ -98,7 +99,34 @@
 
   syncAccountDropdown();
 
-  // Account page logic (only runs on account.html)
+  // 2. Wire up "Confirm & Save Design" button on customizer.html / soleplate.html
+  const saveBtn = document.getElementById("save-boot-btn");
+  const statusEl = document.getElementById("save-boot-status");
+  if (saveBtn) {
+    saveBtn.addEventListener("click", () => {
+      const build = {
+        upperTexture: document.getElementById("summary-upper-texture")?.textContent.trim() || "Leather",
+        upperBlock: document.getElementById("summary-upper-block")?.textContent.trim() || "High Sock Laces",
+        upperColor: document.getElementById("summary-upper-color")?.textContent.trim() || "Black",
+        soleChoice: document.getElementById("summary-sole-choice")?.textContent.trim() || "Firm Ground",
+        soleBlock: document.getElementById("summary-sole-block")?.textContent.trim() || "Accuracy/Control",
+        soleColor: document.getElementById("summary-sole-color")?.textContent.trim() || "White"
+      };
+
+      const res = saveBootDesign(build);
+      if (!res.ok) {
+        window.location.href = "account.html?mode=login";
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.innerHTML =
+          'Design saved! <a href="account.html" style="text-decoration: underline;">View in Your Account →</a>';
+      }
+    });
+  }
+
+  // 3. Account page logic (only runs on account.html)
   const formsView = document.getElementById("auth-forms-view");
   const dashboardView = document.getElementById("account-dashboard-view");
   if (!formsView || !dashboardView) return;
@@ -147,7 +175,7 @@
       grid.innerHTML = `
         <article class="info-card" style="grid-column: 1 / -1; text-align: center;">
           <h2>No Saved Boots Yet</h2>
-          <p class="card-body">Head to the Customizer to build your boot and click "Save Design."</p>
+          <p class="card-body">Head to the Customizer to build your boot and click "Confirm & Save Design."</p>
           <a class="card-link" href="customizer.html">Open Customizer →</a>
         </article>
       `;
@@ -194,7 +222,6 @@
     });
   }
 
-  // Auto-show dashboard immediately if already signed in
   const currentUser = getCurrentUser();
   if (currentUser) {
     renderDashboard(currentUser);
