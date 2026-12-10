@@ -27,7 +27,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Leave breathing room at bottom so floating Spotify / radio-bridge player never blocks content */
 body {
   padding-bottom: 100px;
 }
@@ -49,13 +48,14 @@ svg {
    ========================================= */
 .site-header {
   width: 100%;
-  min-height: 81px;
+  height: 81px;
   position: relative;
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: nowrap;
+  gap: 12px;
   padding: 8px 3.55%;
   background-color: #000000 !important;
 }
@@ -64,7 +64,6 @@ svg {
 .site-header .logo {
   display: flex;
   align-items: center;
-  justify-items: center;
   gap: 8px;
   flex-shrink: 0;
   color: #ffffff !important;
@@ -89,7 +88,7 @@ svg {
 .main-nav {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
   gap: clamp(14px, 1.8vw, 28px);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -103,6 +102,7 @@ svg {
   color: #ffffff !important;
   font-weight: 400;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.2s ease;
 }
 
@@ -300,7 +300,6 @@ svg {
   color: #1f1c18;
 }
 
-/* 3-Column Card Grid */
 .info-grid.three-col {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -370,7 +369,6 @@ svg {
   color: var(--black);
 }
 
-/* Teal Variant Cards (Repurpose Steps) */
 .info-card.teal-card {
   background: var(--teal);
   border-color: var(--black);
@@ -391,7 +389,6 @@ svg {
   color: var(--gold);
 }
 
-/* About Us Split Layout */
 .info-split {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -455,7 +452,6 @@ svg {
   color: #e4f4f8;
 }
 
-/* Bottom CTA Banner */
 .info-banner {
   display: flex;
   align-items: center;
@@ -503,7 +499,6 @@ svg {
   padding: 22px 5.4vw 50px;
 }
 
-/* Upper and Soleplate tabs with animated underline */
 .config-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -658,7 +653,6 @@ svg {
   text-align: center;
 }
 
-/* Customization color picker */
 .color-picker-area {
   margin-top: 24px;
   padding-top: 20px;
@@ -704,7 +698,6 @@ svg {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-/* Customization report */
 .customization-report,
 .custom-boot-card {
   width: 300px;
@@ -895,47 +888,47 @@ svg {
     padding-bottom: 130px;
   }
 
-  /* Compact, scrollable/wrappable mobile header with all links visible */
   .site-header {
-    min-height: 68px;
-    height: auto;
-    padding: 8px 4%;
+    height: 58px;
+    min-height: 58px;
+    padding: 0 12px;
     gap: 8px;
+    flex-wrap: nowrap;
   }
 
   .site-header .brand-image,
   .logo .brand-image,
   .brand-image {
-    width: 44px;
-    height: 44px;
+    width: 34px;
+    height: 34px;
   }
 
   .main-nav {
-    gap: 8px 10px;
-    font-size: 0.72rem;
-    letter-spacing: 0.02em;
+    flex-wrap: nowrap;
+    gap: clamp(7px, 2.2vw, 14px);
+    font-size: clamp(0.58rem, 2.5vw, 0.74rem);
+    letter-spacing: 0.01em;
   }
 
   .site-header .main-nav .nav-account,
   .site-header .main-nav .nav-cart {
-    width: 20px;
-    height: 24px;
+    width: 18px;
+    height: 22px;
   }
 
   .site-header .main-nav .nav-account svg,
   .site-header .main-nav .nav-cart svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
   }
 
-  /* Homepage mobile adjustments */
   .home-page .background-video {
-    top: 68px;
-    height: calc(100dvh - 68px);
+    top: 58px;
+    height: calc(100dvh - 58px);
   }
 
   .home-hero {
-    min-height: calc(100dvh - 68px);
+    min-height: calc(100dvh - 58px);
     padding: 44px 16px 48px;
   }
 
@@ -956,7 +949,6 @@ svg {
     font-size: 1.25rem;
   }
 
-  /* Info pages mobile adjustments */
   .info-main {
     padding: 32px 5% 48px;
   }
@@ -978,7 +970,6 @@ svg {
     max-width: none;
   }
 
-  /* Customizer mobile adjustments */
   .customizer-main {
     padding: 22px 5% 40px;
   }
@@ -1029,9 +1020,8 @@ svg {
     padding: 20px;
   }
 
-  /* Account dropdown mobile */
   .account-overlay {
-    inset: 68px 0 0;
+    inset: 58px 0 0;
   }
 
   .account-dropdown {
@@ -1042,7 +1032,6 @@ svg {
     padding: 22px;
   }
 
-  /* Compact Spotify / radio-bridge player on mobile */
   #radio-bridge,
   .radio-bridge,
   [id*="spotify"],
@@ -1059,17 +1048,34 @@ svg {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 390px) {
   .site-header {
-    padding: 8px 3%;
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .site-header .brand-image,
+  .logo .brand-image,
+  .brand-image {
+    width: 28px;
+    height: 28px;
   }
 
   .main-nav {
-    gap: 6px 8px;
-    font-size: 0.65rem;
+    gap: 6px;
+    font-size: 0.56rem;
+    letter-spacing: 0;
   }
 
-  .picture-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .site-header .main-nav .nav-account,
+  .site-header .main-nav .nav-cart {
+    width: 15px;
+    height: 18px;
+  }
+
+  .site-header .main-nav .nav-account svg,
+  .site-header .main-nav .nav-cart svg {
+    width: 14px;
+    height: 14px;
   }
 }

@@ -5,24 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Soleplate Customizer | Hutema</title>
   <link rel="stylesheet" href="styles.css">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZFGN548"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 </head>
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZFGN548"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 
 <body class="customizer-page" data-category="soleplate">
 
   <header class="site-header">
-    <a class="logo" href="/" aria-label="Hutema home">
-      <span class="logo-mark"></span>
-      <span>HUTEMA</span>
+    <a class="logo" href="index.html" aria-label="Hutema home">
+      <img class="brand-image" src="assets/hutema-logo-white.png" alt="Hutema">
     </a>
 
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main navigation">
       <a href="main-line.html">Main Line</a>
       <a class="current" href="customizer.html">Customize</a>
       <a href="repurpose.html">Repurpose</a>
@@ -42,23 +40,22 @@
       <section class="options-panel">
         <div class="option-switcher">
           <button class="arrow-button previous" type="button"
-            aria-label="Previous soleplate choice">◀</button>
+            aria-label="Previous soleplate type">◀</button>
 
           <strong class="option-name">Firm Ground</strong>
 
           <button class="arrow-button next" type="button"
-            aria-label="Next soleplate choice">▶</button>
+            aria-label="Next soleplate type">▶</button>
         </div>
 
         <p class="option-description">
-          Choose a plate designed for the ground you play on.
+          Choose a traction profile and stud configuration for your soleplate.
         </p>
 
         <div class="picture-grid"></div>
       </section>
 
       <section class="boot-preview">
-        <!-- 3D Viewer Container added here -->
         <div id="webgl-container"
           style="width: 100%; height: 420px; position: relative;">
         </div>
