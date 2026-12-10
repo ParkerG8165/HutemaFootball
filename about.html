@@ -2,18 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>About Hutema</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Hutema</title>
   <link rel="stylesheet" href="styles.css">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZFGN548"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 </head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZFGN548"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<body class="home-page">
+<body class="info-page">
   <header class="site-header">
-    <a class="logo" href="/"><span class="logo-mark"></span><span>HUTEMA</span></a>
+    <a class="logo" href="/" aria-label="Hutema home">
+      <img class="brand-image" src="assets/hutema-logo.png" alt="Hutema">
+    </a>
+
     <nav class="main-nav">
       <a href="main-line.html">Main Line</a>
       <a href="customizer.html">Customize</a>
@@ -21,10 +25,52 @@
       <a class="current" href="about.html">About Us</a>
     </nav>
   </header>
-  <main class="home-hero">
-    <h1>About Us</h1>
-    <p class="hero-tagline">Hutema helps players create football boots that feel entirely their own.</p>
+
+  <main class="info-main">
+    <section class="info-hero">
+      <span class="info-eyebrow">Our Story</span>
+      <h1>About Us</h1>
+      <p class="info-lead">
+        Hutema helps players create football boots that feel entirely their own—combining bespoke customization, match-ready engineering, and circular design.
+      </p>
+    </section>
+
+    <section class="info-split">
+      <div class="info-story">
+        <h2>Why We Started Hutema</h2>
+        <p>
+          For too long, players have been forced to choose between mass-produced cleats that fall apart mid-season and overpriced pro models with zero room for personal expression.
+        </p>
+        <p>
+          We built Hutema to put control back in the player's hands—letting you dial in your exact upper, soleplate, and colorway while designing every boot to be repaired, rebuilt, and kept in the game.
+        </p>
+      </div>
+
+      <div class="info-pillars">
+        <article class="pillar-item">
+          <h3>Player-First Craft</h3>
+          <p>Every stitch, collar cut, and stud layout is tested for real 90-minute match intensity.</p>
+        </article>
+        <article class="pillar-item">
+          <h3>True Customization</h3>
+          <p>Your style of play isn't off-the-shelf—your boots shouldn't be either.</p>
+        </article>
+        <article class="pillar-item">
+          <h3>Built to Last, Made to Re-Use</h3>
+          <p>Through our Repurpose program, every pair is engineered with a second season in mind.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="info-banner">
+      <div>
+        <h2>Step Into Your Own Pair</h2>
+        <p>Explore the Main Line or build your custom boot from the ground up.</p>
+      </div>
+      <a class="start-button info-cta" href="customizer.html">Start Customizing</a>
+    </section>
   </main>
+
   <script src="radio-bridge.js"></script>
 </body>
 </html>

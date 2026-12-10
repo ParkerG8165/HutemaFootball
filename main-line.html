@@ -2,20 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Main Line | Hutema</title>
   <link rel="stylesheet" href="styles.css">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZFGN548"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 </head>
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZFGN548"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-
-<body class="home-page">
+<body class="info-page">
   <header class="site-header">
-    <a class="logo" href="/"><span class="logo-mark"></span><span>HUTEMA</span></a>
+    <a class="logo" href="/" aria-label="Hutema home">
+      <img class="brand-image" src="assets/hutema-logo.png" alt="Hutema">
+    </a>
+
     <nav class="main-nav">
       <a class="current" href="main-line.html">Main Line</a>
       <a href="customizer.html">Customize</a>
@@ -23,10 +25,57 @@
       <a href="about.html">About Us</a>
     </nav>
   </header>
-  <main class="home-hero">
-    <h1>Main Line</h1>
-    <p class="hero-tagline">Discover Hutema boots made for every moment on the pitch.</p>
+
+  <main class="info-main">
+    <section class="info-hero">
+      <span class="info-eyebrow">Flagship Collection</span>
+      <h1>Main Line</h1>
+      <p class="info-lead">
+        Discover Hutema boots engineered for every moment on the pitch—combining match-grade traction, featherweight touch, and full customizability.
+      </p>
+    </section>
+
+    <section class="info-grid three-col" aria-label="Main Line Models">
+      <article class="info-card">
+        <span class="card-tag">Speed &amp; Acceleration</span>
+        <h2>Hutema Pulse FG</h2>
+        <p class="card-serif">Built for wingers and attackers who live in the final third.</p>
+        <p class="card-body">
+          Ultra-thin synthetic upper with micro-textured grip zones and an aggressive split-soleplate designed for explosive first-step acceleration on firm ground.
+        </p>
+        <a class="card-link" href="customizer.html">Customize Pulse →</a>
+      </article>
+
+      <article class="info-card">
+        <span class="card-tag">Touch &amp; Control</span>
+        <h2>Hutema Tempo</h2>
+        <p class="card-serif">Engineered for midfielders dictating the rhythm of the match.</p>
+        <p class="card-body">
+          Adaptive knit collar with padded strike zones for clean first touches, pinpoint passing, and 360-degree rotational stability under pressure.
+        </p>
+        <a class="card-link" href="customizer.html">Customize Tempo →</a>
+      </article>
+
+      <article class="info-card">
+        <span class="card-tag">Locked-In Stability</span>
+        <h2>Hutema Anchor</h2>
+        <p class="card-serif">Reinforced structure for box-to-box engines and defenders.</p>
+        <p class="card-body">
+          High-tenacity midfoot cage and balanced conical-bladed stud geometry built to withstand heavy tackles and 90 minutes of high-intensity work.
+        </p>
+        <a class="card-link" href="customizer.html">Customize Anchor →</a>
+      </article>
+    </section>
+
+    <section class="info-banner">
+      <div>
+        <h2>Your Boot. Your Spec.</h2>
+        <p>Choose your upper material, soleplate configuration, and colorway in our interactive builder.</p>
+      </div>
+      <a class="start-button info-cta" href="customizer.html">Launch Customizer</a>
+    </section>
   </main>
+
   <script src="radio-bridge.js"></script>
 </body>
 </html>
