@@ -1,6 +1,8 @@
 (() => {
   const USERS_KEY = "hutema_users_v1";
   const SESSION_KEY = "hutema_current_user_v1";
+  const CART_KEY = "hutema_cart_v1";
+  const BOOT_PRICE = 240;
 
   function getUsers() {
     try {
@@ -25,6 +27,50 @@
     return users[email] || null;
   }
 
+  // Cart helpers
+  function getCart() {
+    try {
+      return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCart(items) {
+    localStorage.setItem(CART_KEY, JSON.stringify(items));
+    updateCartBadges();
+  }
+
+  function addItemToCart(item) {
+    const cart = getCart();
+    cart.unshift({
+      cartId: Date.now().toString() + Math.random().toString(16).slice(2, 6),
+      size: item.size || "US 10",
+      qty: 1,
+      price: BOOT_PRICE,
+      ...item
+    });
+    saveCart(cart);
+  }
+
+  function updateCartBadges() {
+    const totalQty = getCart().reduce((sum, item) => sum + (item.qty || 1), 0);
+    document.querySelectorAll(".nav-cart").forEach((link) => {
+      link.style.position = "relative";
+      let badge = link.querySelector(".cart-count-badge");
+      if (totalQty > 0) {
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "cart-count-badge";
+          link.appendChild(badge);
+        }
+        badge.textContent = totalQty;
+      } else if (badge) {
+        badge.remove();
+      }
+    });
+  }
+
   function saveBootDesign(design) {
     const email = getCurrentUserEmail();
     if (!email) return { ok: false, reason: "not_logged_in" };
@@ -45,8 +91,11 @@
 
   window.HutemaAuth = {
     getCurrentUser,
-    saveBootDesign
+    saveBootDesign,
+    addItemToCart
   };
+
+  updateCartBadges();
 
   // 1. Sync top-right Account Dropdown (index.html)
   function syncAccountDropdown() {
@@ -99,21 +148,35 @@
 
   syncAccountDropdown();
 
-  // 2. Wire up "Confirm & Save Design" button on customizer.html / soleplate.html
+  // 2. Wire up "Add to Cart" and "Confirm & Save Design" on customizer.html / soleplate.html
+  function readCurrentBuild() {
+    return {
+      upperTexture: document.getElementById("summary-upper-texture")?.textContent.trim() || "Leather",
+      upperBlock: document.getElementById("summary-upper-block")?.textContent.trim() || "High Sock Laces",
+      upperColor: document.getElementById("summary-upper-color")?.textContent.trim() || "Black",
+      soleChoice: document.getElementById("summary-sole-choice")?.textContent.trim() || "Firm Ground",
+      soleBlock: document.getElementById("summary-sole-block")?.textContent.trim() || "Accuracy/Control",
+      soleColor: document.getElementById("summary-sole-color")?.textContent.trim() || "White"
+    };
+  }
+
+  const addCartBtn = document.getElementById("add-to-cart-btn");
   const saveBtn = document.getElementById("save-boot-btn");
   const statusEl = document.getElementById("save-boot-status");
+
+  if (addCartBtn) {
+    addCartBtn.addEventListener("click", () => {
+      addItemToCart(readCurrentBuild());
+      if (statusEl) {
+        statusEl.innerHTML =
+          'Added to cart! <a href="cart.html" style="text-decoration: underline;">View Cart →</a>';
+      }
+    });
+  }
+
   if (saveBtn) {
     saveBtn.addEventListener("click", () => {
-      const build = {
-        upperTexture: document.getElementById("summary-upper-texture")?.textContent.trim() || "Leather",
-        upperBlock: document.getElementById("summary-upper-block")?.textContent.trim() || "High Sock Laces",
-        upperColor: document.getElementById("summary-upper-color")?.textContent.trim() || "Black",
-        soleChoice: document.getElementById("summary-sole-choice")?.textContent.trim() || "Firm Ground",
-        soleBlock: document.getElementById("summary-sole-block")?.textContent.trim() || "Accuracy/Control",
-        soleColor: document.getElementById("summary-sole-color")?.textContent.trim() || "White"
-      };
-
-      const res = saveBootDesign(build);
+      const res = saveBootDesign(readCurrentBuild());
       if (!res.ok) {
         window.location.href = "account.html?mode=login";
         return;
@@ -126,7 +189,159 @@
     });
   }
 
-  // 3. Account page logic (only runs on account.html)
+  // 2b. Wire up Main Line "Add to Cart" buttons (main-line.html)
+  document.querySelectorAll("[data-mainline-boot]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      addItemToCart({
+        upperTexture: btn.dataset.upperTexture || "Synthetic",
+        upperBlock: btn.dataset.upperBlock || "Main Line Edition",
+        upperColor: btn.dataset.upperColor || "Black",
+        soleChoice: btn.dataset.soleChoice || "Firm Ground",
+        soleBlock: btn.dataset.soleBlock || "Pro Plate",
+        soleColor: btn.dataset.soleColor || "White"
+      });
+
+      const cardStatus = btn.parentElement?.querySelector(".save-status-msg");
+      if (cardStatus) {
+        cardStatus.innerHTML =
+          'Added to cart! <a href="cart.html" style="text-decoration: underline;">View Cart →</a>';
+      }
+    });
+  });
+
+  // 3. Cart Page Logic (only runs on cart.html)
+  const cartListEl = document.getElementById("cart-items-list");
+  if (cartListEl) {
+    const subtotalEl = document.getElementById("cart-subtotal");
+    const totalEl = document.getElementById("cart-total");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const checkoutStatus = document.getElementById("checkout-status");
+
+    function renderCartPage() {
+      const items = getCart();
+      const subtotal = items.reduce((sum, item) => sum + item.price * (item.qty || 1), 0);
+
+      if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      if (totalEl) totalEl.textContent = `$${subtotal.toFixed(2)}`;
+
+      if (items.length === 0) {
+        cartListEl.innerHTML = `
+          <article class="info-card cart-empty-card">
+            <h2>Your Cart is Empty</h2>
+            <p class="card-body">Design a bespoke boot in the customizer, browse the Main Line, or add a build from your saved locker.</p>
+            <div class="cart-empty-actions">
+              <a class="start-button info-cta" href="customizer.html">Start Customizing</a>
+              <a class="start-button info-cta" href="main-line.html">Main Line</a>
+              <a class="start-button info-cta" href="account.html">Saved Boots</a>
+            </div>
+          </article>
+        `;
+        if (checkoutBtn) checkoutBtn.disabled = true;
+        return;
+      }
+
+      if (checkoutBtn) checkoutBtn.disabled = false;
+
+      const sizes = ["US 7", "US 8", "US 8.5", "US 9", "US 9.5", "US 10", "US 10.5", "US 11", "US 12"];
+
+      cartListEl.innerHTML = items
+        .map(
+          (item) => `
+        <article class="info-card cart-item-card">
+          <div class="cart-item-top">
+            <div>
+              <span class="card-tag">Custom Hutema Build</span>
+              <h2>${item.upperTexture} / ${item.soleChoice}</h2>
+            </div>
+            <strong class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</strong>
+          </div>
+
+          <p class="card-body" style="margin-bottom: 14px;">
+            <strong>Upper:</strong> ${item.upperTexture} (${item.upperBlock}) in ${item.upperColor}<br>
+            <strong>Soleplate:</strong> ${item.soleChoice} (${item.soleBlock}) in ${item.soleColor}
+          </p>
+
+          <div class="cart-item-controls">
+            <label class="cart-size-label">
+              Size:
+              <select class="cart-size-select" data-size-id="${item.cartId}">
+                ${sizes
+                  .map(
+                    (s) => `<option value="${s}" ${item.size === s ? "selected" : ""}>${s}</option>`
+                  )
+                  .join("")}
+              </select>
+            </label>
+
+            <div class="cart-qty-box">
+              <button type="button" class="cart-qty-btn" data-dec-id="${item.cartId}" aria-label="Decrease quantity">−</button>
+              <span>${item.qty}</span>
+              <button type="button" class="cart-qty-btn" data-inc-id="${item.cartId}" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button type="button" class="delete-design-btn" data-remove-id="${item.cartId}">Remove</button>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+
+      cartListEl.querySelectorAll("[data-size-id]").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          const updated = getCart().map((it) =>
+            it.cartId === sel.dataset.sizeId ? { ...it, size: sel.value } : it
+          );
+          saveCart(updated);
+        });
+      });
+
+      cartListEl.querySelectorAll("[data-inc-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const updated = getCart().map((it) =>
+            it.cartId === btn.dataset.incId ? { ...it, qty: (it.qty || 1) + 1 } : it
+          );
+          saveCart(updated);
+          renderCartPage();
+        });
+      });
+
+      cartListEl.querySelectorAll("[data-dec-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const updated = getCart()
+            .map((it) =>
+              it.cartId === btn.dataset.decId ? { ...it, qty: (it.qty || 1) - 1 } : it
+            )
+            .filter((it) => it.qty > 0);
+          saveCart(updated);
+          renderCartPage();
+        });
+      });
+
+      cartListEl.querySelectorAll("[data-remove-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const updated = getCart().filter((it) => it.cartId !== btn.dataset.removeId);
+          saveCart(updated);
+          renderCartPage();
+        });
+      });
+    }
+
+    if (checkoutBtn) {
+      checkoutBtn.addEventListener("click", () => {
+        const items = getCart();
+        if (items.length === 0) return;
+        saveCart([]);
+        renderCartPage();
+        if (checkoutStatus) {
+          checkoutStatus.textContent = "Order placed! Your custom Hutema boots are queued for production.";
+        }
+      });
+    }
+
+    renderCartPage();
+  }
+
+  // 4. Account page logic (only runs on account.html)
   const formsView = document.getElementById("auth-forms-view");
   const dashboardView = document.getElementById("account-dashboard-view");
   if (!formsView || !dashboardView) return;
@@ -192,14 +407,28 @@
           <strong>Upper:</strong> ${d.upperTexture} (${d.upperBlock}) in ${d.upperColor}<br>
           <strong>Soleplate:</strong> ${d.soleChoice} (${d.soleBlock}) in ${d.soleColor}
         </p>
-        <div style="margin-top: auto; display: flex; gap: 12px; align-items: center;">
+        <div style="margin-top: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
           <a class="card-link" href="customizer.html" data-load-id="${d.id}">Open in Builder →</a>
+          <button type="button" class="mini-load-btn" data-cart-id="${d.id}">+ Cart</button>
           <button type="button" class="delete-design-btn" data-delete-id="${d.id}">Delete</button>
         </div>
       </article>
     `
       )
       .join("");
+
+    grid.querySelectorAll("[data-cart-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const found = designs.find((item) => item.id === btn.dataset.cartId);
+        if (found) {
+          addItemToCart(found);
+          btn.textContent = "Added!";
+          setTimeout(() => {
+            btn.textContent = "+ Cart";
+          }, 1500);
+        }
+      });
+    });
 
     grid.querySelectorAll("[data-delete-id]").forEach((btn) => {
       btn.addEventListener("click", () => {

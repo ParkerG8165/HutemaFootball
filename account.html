@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -12,7 +12,9 @@
     gtag('js', new Date());
   </script>
 </head>
+
 <body class="info-page">
+
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Hutema home">
       <img class="brand-image" src="assets/hutema-logo-white.png" alt="Hutema">
@@ -23,15 +25,32 @@
       <a href="customizer.html">Customize</a>
       <a href="repurpose.html">Repurpose</a>
       <a href="about.html">About Us</a>
+
+      <a class="nav-account" href="account.html" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 20c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"></path>
+        </svg>
+      </a>
+
+      <a class="nav-cart" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 8H6"></path>
+          <circle cx="10" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+        </svg>
+      </a>
     </nav>
   </header>
 
   <main class="info-main">
-    <!-- SIGNED-OUT VIEW: LOG IN OR CREATE ACCOUNT (SEPARATE INTERFACES) -->
+
+    <!-- LOG IN / SIGN UP VIEW -->
     <section id="auth-forms-view" class="auth-container">
       <div class="info-hero" style="margin-bottom: 32px;">
+        <span class="info-eyebrow">HUTEMA LOCKER</span>
         <h1 id="auth-page-title">Log In</h1>
-        <p id="auth-page-subtitle" class="info-lead">
+        <p class="info-lead" id="auth-page-subtitle">
           Sign in to access your saved custom boot designs.
         </p>
       </div>
@@ -39,47 +58,50 @@
       <div class="auth-card">
         <p id="auth-message" class="auth-message" hidden></p>
 
-        <!-- LOGIN FORM ONLY -->
+        <!-- LOGIN FORM -->
         <form id="login-form" class="auth-form">
-          <label for="login-email">Email Address</label>
-          <input id="login-email" type="email" required placeholder="player@hutema.com">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="you@example.com">
 
           <label for="login-password">Password</label>
-          <input id="login-password" type="password" required placeholder="Enter your password">
+          <input type="password" id="login-password" required placeholder="Enter your password">
 
           <button type="submit" class="start-button auth-submit">Log In</button>
 
           <p class="auth-switch-text">
-            New to Hutema? <a href="account.html?mode=signup" id="switch-to-signup">Create an account</a>
+            Don&rsquo;t have an account?
+            <a href="account.html?mode=signup" id="switch-to-signup">Create Account</a>
           </p>
         </form>
 
-        <!-- CREATE ACCOUNT FORM ONLY -->
+        <!-- SIGNUP FORM -->
         <form id="signup-form" class="auth-form" hidden>
           <label for="signup-name">Full Name</label>
-          <input id="signup-name" type="text" required placeholder="Paul Pogba">
+          <input type="text" id="signup-name" required placeholder="Alex Morgan">
 
-          <label for="signup-email">Email Address</label>
-          <input id="signup-email" type="email" required placeholder="player@hutema.com">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" required placeholder="you@example.com">
 
           <label for="signup-password">Password</label>
-          <input id="signup-password" type="password" required minlength="6" placeholder="At least 6 characters">
+          <input type="password" id="signup-password" required minlength="4" placeholder="Create a password">
 
           <button type="submit" class="start-button auth-submit">Create Account</button>
 
           <p class="auth-switch-text">
-            Already have an account? <a href="account.html?mode=login" id="switch-to-login">Log in</a>
+            Already have an account?
+            <a href="account.html?mode=login" id="switch-to-login">Log In</a>
           </p>
         </form>
       </div>
     </section>
 
-    <!-- SIGNED-IN DASHBOARD: SAVED DESIGNS -->
+    <!-- SIGNED-IN LOCKER DASHBOARD VIEW -->
     <section id="account-dashboard-view" hidden>
-      <div class="info-hero" style="margin-bottom: 36px;">
-        <h1 id="dashboard-welcome">Welcome Back</h1>
-        <p id="dashboard-email" class="info-lead"></p>
-        <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <div class="info-hero" style="margin-bottom: 40px;">
+        <h1 id="dashboard-welcome">Welcome</h1>
+        <p class="info-lead" id="dashboard-email"></p>
+
+        <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 22px;">
           <a class="start-button info-cta" href="customizer.html">+ Build New Boot</a>
           <button type="button" id="logout-btn" class="auth-secondary-btn">Sign Out</button>
         </div>
@@ -88,6 +110,7 @@
       <h2 class="saved-section-title">Your Saved Boot Designs</h2>
       <div id="saved-designs-grid" class="info-grid three-col"></div>
     </section>
+
   </main>
 
   <script src="auth.js"></script>

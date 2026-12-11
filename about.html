@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -12,7 +12,9 @@
     gtag('js', new Date());
   </script>
 </head>
+
 <body class="info-page">
+
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Hutema home">
       <img class="brand-image" src="assets/hutema-logo-white.png" alt="Hutema">
@@ -23,53 +25,70 @@
       <a href="customizer.html">Customize</a>
       <a href="repurpose.html">Repurpose</a>
       <a class="current" href="about.html">About Us</a>
+
+      <a class="nav-account" href="account.html" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 20c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"></path>
+        </svg>
+      </a>
+
+      <a class="nav-cart" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 8H6"></path>
+          <circle cx="10" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+        </svg>
+      </a>
     </nav>
   </header>
 
   <main class="info-main">
     <section class="info-hero">
+      <span class="info-eyebrow">OUR STORY</span>
       <h1>About Us</h1>
       <p class="info-lead">
-        Hutema helps players create football boots that feel entirely their own—combining bespoke customization, match-ready engineering, and circular design.
+        Hutema was founded on a simple conviction: every footballer deserves boots tailored to their exact touch, pitch surface, and style.
       </p>
     </section>
 
     <section class="info-split">
       <div class="info-story">
-        <h2>Why We Started Hutema</h2>
+        <h2>Bespoke Craft Meets Modern Pitch Science</h2>
         <p>
-          For too long, players have been forced to choose between mass-produced cleats that fall apart mid-season and overpriced pro models with zero room for personal expression.
+          For decades, mass-market football boots forced players to compromise&mdash;choosing between the upper material they loved and the soleplate traction their pitch demanded.
         </p>
         <p>
-          We built Hutema to put control back in the player's hands—letting you dial in your exact upper, soleplate, and colorway while designing every boot to be repaired, rebuilt, and kept in the game.
+          At Hutema, we decoupled the boot into modular upper blocks and performance soleplates so you can dial in leather, knit, or synthetic textures alongside the exact stud geometry your game requires.
         </p>
       </div>
 
       <div class="info-pillars">
-        <article class="pillar-item">
-          <h3>Player-First Craft</h3>
-          <p>Every stitch, collar cut, and stud layout is tested for real 90-minute match intensity.</p>
-        </article>
-        <article class="pillar-item">
-          <h3>True Customization</h3>
-          <p>Your style of play isn't off-the-shelf—your boots shouldn't be either.</p>
-        </article>
-        <article class="pillar-item">
-          <h3>Built to Last, Made to Re-Use</h3>
-          <p>Through our Repurpose program, every pair is engineered with a second season in mind.</p>
-        </article>
+        <div class="pillar-item">
+          <h3>Player-First Modularity</h3>
+          <p>Mix and match collar heights, lacing systems, upper textures, and surface-specific soleplates in real time.</p>
+        </div>
+        <div class="pillar-item">
+          <h3>Zero-Waste Craftsmanship</h3>
+          <p>Made-to-order production eliminates deadstock inventory while our Repurpose loop keeps materials in play.</p>
+        </div>
+        <div class="pillar-item">
+          <h3>Built for Every Pitch</h3>
+          <p>From rain-soaked grass to modern artificial turf, every configuration is tested for lockdown and responsiveness.</p>
+        </div>
       </div>
     </section>
 
     <section class="info-banner">
       <div>
-        <h2>Step Into Your Own Pair</h2>
-        <p>Explore the Main Line or build your custom boot from the ground up.</p>
+        <h2>Step into your own design</h2>
+        <p>Explore our customizer and craft a boot built around how you play.</p>
       </div>
       <a class="start-button info-cta" href="customizer.html">Start Customizing</a>
     </section>
   </main>
 
+  <script src="auth.js"></script>
   <script src="radio-bridge.js"></script>
 </body>
 </html>

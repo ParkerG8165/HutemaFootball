@@ -886,6 +886,132 @@ svg {
 }
 
 /* =========================================
+   SHOPPING CART & NAV BADGE
+   ========================================= */
+.cart-count-badge {
+  position: absolute;
+  top: -3px;
+  right: -7px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--black);
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 16px;
+  text-align: center;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.cart-items-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cart-empty-card {
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.cart-empty-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 260px;
+  margin-top: 6px;
+}
+
+.cart-empty-actions .start-button.info-cta,
+.cart-empty-secondary {
+  width: 100%;
+  text-align: center;
+}
+
+.cart-empty-secondary {
+  padding: 13px 24px;
+  font-size: 1rem;
+  transition: background 0.2s ease;
+}
+
+.cart-empty-secondary:hover {
+  background: #f2f2f2;
+}
+
+.cart-summary-col {
+  width: 100%;
+  align-self: stretch;
+  border: 2px solid var(--black);
+  border-radius: 14px;
+}
+
+.cart-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cart-item-price {
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.cart-item-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.cart-size-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.cart-size-select {
+  margin-left: 6px;
+  padding: 6px 10px;
+  border: 2px solid var(--black);
+  border-radius: 6px;
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.cart-qty-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px;
+  border: 2px solid var(--black);
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.cart-qty-btn {
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* =========================================
    HUTEMA ACCOUNT DROPDOWN & AUTH PAGE
    ========================================= */
 .account-overlay {
@@ -1099,6 +1225,12 @@ svg {
   }
 
   .info-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .cart-layout {
     grid-template-columns: 1fr;
   }
 }

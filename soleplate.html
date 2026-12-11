@@ -25,6 +25,21 @@
       <a class="current" href="customizer.html">Customize</a>
       <a href="repurpose.html">Repurpose</a>
       <a href="about.html">About Us</a>
+
+      <a class="nav-account" href="account.html" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 20c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"></path>
+        </svg>
+      </a>
+
+      <a class="nav-cart" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 8H6"></path>
+          <circle cx="10" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+        </svg>
+      </a>
     </nav>
   </header>
 
@@ -107,8 +122,12 @@
 
         <hr>
 
-        <button type="button" id="save-boot-btn" class="save-design-btn">
+        <button type="button" id="save-boot-btn" class="save-design-btn" style="margin-top: 0;">
           Confirm &amp; Save Design
+        </button>
+
+        <button type="button" id="add-to-cart-btn" class="start-button" style="width: 100%; min-width: 0; font-size: 0.95rem; padding: 13px 16px; border: 2px solid var(--black); cursor: pointer; margin-top: 10px;">
+          Add to Cart &mdash; $240
         </button>
         <p id="save-boot-status" class="save-status-msg"></p>
       </aside>

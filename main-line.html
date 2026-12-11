@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -12,7 +12,9 @@
     gtag('js', new Date());
   </script>
 </head>
+
 <body class="info-page">
+
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Hutema home">
       <img class="brand-image" src="assets/hutema-logo-white.png" alt="Hutema">
@@ -23,6 +25,21 @@
       <a href="customizer.html">Customize</a>
       <a href="repurpose.html">Repurpose</a>
       <a href="about.html">About Us</a>
+
+      <a class="nav-account" href="account.html" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 20c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"></path>
+        </svg>
+      </a>
+
+      <a class="nav-cart" href="cart.html" aria-label="Shopping cart" title="Shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 8H6"></path>
+          <circle cx="10" cy="20" r="1"></circle>
+          <circle cx="18" cy="20" r="1"></circle>
+        </svg>
+      </a>
     </nav>
   </header>
 
@@ -30,43 +47,101 @@
     <section class="info-hero">
       <h1>Main Line</h1>
       <p class="info-lead">
-        Discover Hutema boots engineered for every moment on the pitch—combining match-grade traction, featherweight touch, and full customizability.
+        Discover Hutema boots engineered for every moment on the pitch&mdash;combining match-grade traction, featherweight touch, and full customizability.
       </p>
     </section>
 
-    <section class="info-grid three-col" aria-label="Main Line Models">
+    <section class="info-grid three-col">
       <article class="info-card">
-        <span class="card-tag">Speed &amp; Acceleration</span>
+        <span class="card-tag">SPEED &amp; ACCELERATION</span>
         <h2>Hutema Pulse FG</h2>
-        <p class="card-serif">Built for wingers and attackers who live in the final third.</p>
+        <p class="card-serif">
+          Built for wingers and attackers who live in the final third.
+        </p>
         <p class="card-body">
           Ultra-thin synthetic upper with micro-textured grip zones and an aggressive split-soleplate designed for explosive first-step acceleration on firm ground.
         </p>
-        <a class="card-link" href="customizer.html">Customize Pulse →</a>
+
+        <div style="margin-top: auto;">
+          <button
+            type="button"
+            class="start-button"
+            data-mainline-boot
+            data-upper-texture="Hutema Pulse FG"
+            data-upper-block="Micro-Textured Synthetic"
+            data-upper-color="Electric Blue"
+            data-sole-choice="Firm Ground"
+            data-sole-block="Speed Split-Plate"
+            data-sole-color="White"
+            style="width: 100%; min-width: 0; font-size: 0.95rem; padding: 13px 16px; border: 2px solid var(--black); cursor: pointer;"
+          >
+            Add to Cart &mdash; $240
+          </button>
+          <p class="save-status-msg"></p>
+        </div>
       </article>
 
       <article class="info-card">
-        <span class="card-tag">Touch &amp; Control</span>
+        <span class="card-tag">TOUCH &amp; CONTROL</span>
         <h2>Hutema Tempo</h2>
-        <p class="card-serif">Engineered for midfielders dictating the rhythm of the match.</p>
+        <p class="card-serif">
+          Engineered for midfielders dictating the rhythm of the match.
+        </p>
         <p class="card-body">
           Adaptive knit collar with padded strike zones for clean first touches, pinpoint passing, and 360-degree rotational stability under pressure.
         </p>
-        <a class="card-link" href="customizer.html">Customize Tempo →</a>
+
+        <div style="margin-top: auto;">
+          <button
+            type="button"
+            class="start-button"
+            data-mainline-boot
+            data-upper-texture="Hutema Tempo"
+            data-upper-block="Adaptive Knit Collar"
+            data-upper-color="Black"
+            data-sole-choice="Firm Ground"
+            data-sole-block="Accuracy/Control"
+            data-sole-color="Gold"
+            style="width: 100%; min-width: 0; font-size: 0.95rem; padding: 13px 16px; border: 2px solid var(--black); cursor: pointer;"
+          >
+            Add to Cart &mdash; $240
+          </button>
+          <p class="save-status-msg"></p>
+        </div>
       </article>
 
       <article class="info-card">
-        <span class="card-tag">Locked-In Stability</span>
+        <span class="card-tag">LOCKED-IN STABILITY</span>
         <h2>Hutema Anchor</h2>
-        <p class="card-serif">Reinforced structure for box-to-box engines and defenders.</p>
+        <p class="card-serif">
+          Reinforced structure for box-to-box engines and defenders.
+        </p>
         <p class="card-body">
           High-tenacity midfoot cage and balanced conical-bladed stud geometry built to withstand heavy tackles and 90 minutes of high-intensity work.
         </p>
-        <a class="card-link" href="customizer.html">Customize Anchor →</a>
+
+        <div style="margin-top: auto;">
+          <button
+            type="button"
+            class="start-button"
+            data-mainline-boot
+            data-upper-texture="Hutema Anchor"
+            data-upper-block="Reinforced Midfoot Cage"
+            data-upper-color="Teal"
+            data-sole-choice="Firm Ground"
+            data-sole-block="Conical-Bladed Stability"
+            data-sole-color="Black"
+            style="width: 100%; min-width: 0; font-size: 0.95rem; padding: 13px 16px; border: 2px solid var(--black); cursor: pointer;"
+          >
+            Add to Cart &mdash; $240
+          </button>
+          <p class="save-status-msg"></p>
+        </div>
       </article>
     </section>
   </main>
 
+  <script src="auth.js"></script>
   <script src="radio-bridge.js"></script>
 </body>
 </html>
