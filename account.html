@@ -48,7 +48,6 @@
     <!-- LOG IN / SIGN UP VIEW -->
     <section id="auth-forms-view" class="auth-container">
       <div class="info-hero" style="margin-bottom: 32px;">
-        <span class="info-eyebrow">HUTEMA LOCKER</span>
         <h1 id="auth-page-title">Log In</h1>
         <p class="info-lead" id="auth-page-subtitle">
           Sign in to access your saved custom boot designs.
@@ -77,13 +76,26 @@
         <!-- SIGNUP FORM -->
         <form id="signup-form" class="auth-form" hidden>
           <label for="signup-name">Full Name</label>
-          <input type="text" id="signup-name" required placeholder="Alex Morgan">
+          <input type="text" id="signup-name" required placeholder="Zinedine Zidane">
 
           <label for="signup-email">Email</label>
           <input type="email" id="signup-email" required placeholder="you@example.com">
 
           <label for="signup-password">Password</label>
-          <input type="password" id="signup-password" required minlength="4" placeholder="Create a password">
+          <input
+            type="password"
+            id="signup-password"
+            required
+            minlength="9"
+            placeholder="Create a password"
+            style="margin-bottom: 10px;"
+          >
+
+          <ul class="password-rules" id="password-rules" aria-live="polite">
+            <li id="rule-capital">At least 1 capital letter (A&ndash;Z)</li>
+            <li id="rule-digits">At least 7 digits (0&ndash;9)</li>
+            <li id="rule-special">At least 1 special character (!@#$%^&amp;*)</li>
+          </ul>
 
           <button type="submit" class="start-button auth-submit">Create Account</button>
 

@@ -348,9 +348,35 @@
 
   const loginForm = document.getElementById("login-form");
   const signupForm = document.getElementById("signup-form");
+  const signupPasswordInput = document.getElementById("signup-password");
   const authTitle = document.getElementById("auth-page-title");
   const authSubtitle = document.getElementById("auth-page-subtitle");
   const authMessage = document.getElementById("auth-message");
+
+  function checkPasswordConstraints(password) {
+    const hasCapital = /[A-Z]/.test(password);
+    const digitMatches = password.match(/\d/g) || [];
+    const hasSevenDigits = digitMatches.length >= 7;
+    const hasSpecialChar = /[^A-Za-z0-9]/.test(password);
+
+    return {
+      hasCapital,
+      hasSevenDigits,
+      hasSpecialChar,
+      valid: hasCapital && hasSevenDigits && hasSpecialChar
+    };
+  }
+
+  function updatePasswordChecklist(password) {
+    const { hasCapital, hasSevenDigits, hasSpecialChar } = checkPasswordConstraints(password);
+    document.getElementById("rule-capital")?.classList.toggle("valid", hasCapital);
+    document.getElementById("rule-digits")?.classList.toggle("valid", hasSevenDigits);
+    document.getElementById("rule-special")?.classList.toggle("valid", hasSpecialChar);
+  }
+
+  signupPasswordInput?.addEventListener("input", () => {
+    updatePasswordChecklist(signupPasswordInput.value);
+  });
 
   function showMessage(text, isError = true) {
     authMessage.textContent = text;
@@ -367,6 +393,7 @@
       document.title = "Create Account | Hutema";
       authTitle.textContent = "Create Account";
       authSubtitle.textContent = "Create a Hutema locker to save and revisit your custom boot builds.";
+      updatePasswordChecklist(signupPasswordInput?.value || "");
     } else {
       signupForm.hidden = true;
       loginForm.hidden = false;
@@ -473,7 +500,16 @@
     e.preventDefault();
     const name = document.getElementById("signup-name").value.trim();
     const email = document.getElementById("signup-email").value.trim().toLowerCase();
-    const password = document.getElementById("signup-password").value;
+    const password = signupPasswordInput.value;
+
+    const check = checkPasswordConstraints(password);
+    if (!check.valid) {
+      updatePasswordChecklist(password);
+      showMessage(
+        "Password must include at least 1 capital letter, 7 digits, and 1 special character."
+      );
+      return;
+    }
 
     const users = getUsers();
     if (users[email]) {
