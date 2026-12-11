@@ -496,21 +496,41 @@ svg {
 }
 
 .customizer-main {
-  padding: 22px 5.4vw 50px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 3.55% 60px;
+}
+
+.customizer-header-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
 }
 
 .config-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(24px, 6vw, 93px);
-  margin-bottom: 48px;
+  gap: clamp(24px, 4vw, 56px);
+  margin-bottom: 0;
   position: relative;
+}
+
+.customizer-step-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--teal);
 }
 
 .config-tabs a {
   position: relative;
-  padding-bottom: 10px;
-  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  padding-bottom: 8px;
+  font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 800;
   letter-spacing: -0.065em;
   transition: color 0.3s ease;
@@ -549,35 +569,45 @@ svg {
 
 .customizer-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr 300px;
-  gap: 30px;
-  align-items: start;
+  grid-template-columns: minmax(300px, 370px) minmax(0, 1.35fr) 310px;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.options-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: #ffffff;
+  border: 2px solid var(--black);
+  border-radius: 14px;
 }
 
 .option-switcher {
-  width: min(100%, 312px);
+  width: 100%;
   display: grid;
-  grid-template-columns: 42px 1fr 42px;
+  grid-template-columns: 44px 1fr 44px;
   align-items: center;
   overflow: hidden;
-  border: 2px solid #111;
-  border-radius: 23px;
+  border: 2px solid var(--black);
+  border-radius: 999px;
   background: var(--teal);
   color: white;
 }
 
 .option-switcher strong {
   text-align: center;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
 }
 
 .arrow-button {
-  height: 49px;
+  height: 46px;
   border: 0;
   background: transparent;
   color: white;
   cursor: pointer;
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 .arrow-button:hover {
@@ -585,60 +615,106 @@ svg {
 }
 
 .option-description {
-  margin: 14px 0 17px;
-  font-size: 0.9rem;
+  margin: 14px 0 16px;
+  font-size: 0.88rem;
   line-height: 1.45;
+  color: #333333;
 }
 
 .picture-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
 .picture-card {
-  min-height: 125px;
+  min-height: 104px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 12px;
+  padding: 10px;
   border: 3px solid transparent;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--teal);
   color: white;
   cursor: pointer;
   text-align: left;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 .picture-card:hover,
 .picture-card.selected {
   border-color: var(--gold);
   background: #00637d;
+  transform: translateY(-2px);
 }
 
 .picture-card span {
   align-self: center;
   margin: auto;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  line-height: 1.25;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .picture-card small {
   color: #c7e8f2;
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .boot-preview {
-  min-height: 430px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f6ead6 100%);
+  border: 2px solid var(--black);
+  border-radius: 14px;
+}
+
+.webgl-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
   justify-content: center;
+}
+
+#webgl-container {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  position: relative;
+}
+
+#webgl-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.stage-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 5;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.07);
+  color: #4a4238;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  pointer-events: none;
 }
 
 .boot-image {
@@ -647,27 +723,28 @@ svg {
   object-fit: contain;
 }
 
-.boot-preview p {
-  margin: 16px 0 0;
-  color: #665d53;
-  font-size: 0.82rem;
-  font-weight: 700;
+.boot-preview p,
+.boot-preview-caption {
+  margin: 12px 0 0;
+  color: #5a5147;
+  font-size: 0.78rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   text-align: center;
 }
 
 .color-picker-area {
-  margin-top: 24px;
-  padding-top: 20px;
+  margin-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid #d4c6b0;
 }
 
 .color-picker-area label {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .color-value {
@@ -678,12 +755,12 @@ svg {
 .color-swatches-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
 }
 
 .color-swatch {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 2px solid transparent;
   outline: 1px solid #999;
@@ -704,57 +781,63 @@ svg {
 
 .customization-report,
 .custom-boot-card {
-  width: 300px;
-  padding: 28px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
   background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  align-self: start;
+  border: 2px solid var(--black);
+  border-radius: 14px;
 }
 
 .customization-report h2,
 .custom-boot-card h2 {
   margin-top: 0;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
 }
 
 .customization-report h3,
 .custom-boot-card h3 {
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  margin-top: 20px;
-  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+  margin-top: 0;
+  margin-bottom: 8px;
 }
 
 .customization-report p,
 .custom-boot-card p {
-  margin: 8px 0;
-  line-height: 1.5;
-  font-size: 14px;
+  margin: 5px 0;
+  line-height: 1.45;
+  font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
 
 .customization-report strong {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .report-divider,
 .custom-boot-card hr {
   height: 1px;
   border: 0;
-  background: #dddddd;
-  margin: 20px 0;
+  background: #e2e2e2;
+  margin: 14px 0;
 }
 
 .save-design-btn {
   width: 100%;
-  margin-top: 18px;
+  margin-top: auto;
   padding: 13px 16px;
   border: 2px solid var(--black);
   border-radius: 24px;
   background: var(--gold);
   color: var(--black);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -765,6 +848,19 @@ svg {
 .save-design-btn:hover {
   background: #f5c349;
   transform: translateY(-1px);
+}
+
+.customizer-cart-btn {
+  width: 100%;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 13px 16px;
+  border: 2px solid var(--black);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: center;
+  cursor: pointer;
 }
 
 /* =========================================
@@ -1235,17 +1331,23 @@ svg {
 /* =========================================
    TABLET & MOBILE RESPONSIVE MEDIA QUERIES
    ========================================= */
-@media (max-width: 1000px) {
+@media (max-width: 1120px) {
   .customizer-layout {
     grid-template-columns: 1fr 1fr;
   }
 
-  .customization-report,
-  .custom-boot-card {
+  .boot-preview {
     grid-column: 1 / -1;
-    width: 100%;
+    order: -1;
   }
 
+  .customization-report,
+  .custom-boot-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1000px) {
   .info-grid.three-col {
     grid-template-columns: 1fr;
   }
@@ -1374,6 +1476,11 @@ svg {
   .boot-preview {
     min-height: 240px;
     order: -1;
+  }
+
+  .webgl-stage,
+  #webgl-container {
+    min-height: 280px;
   }
 
   .boot-image {
