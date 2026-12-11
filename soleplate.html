@@ -45,13 +45,17 @@
 
   <main class="customizer-main">
 
-    <nav class="config-tabs">
-      <a href="customizer.html">Upper</a>
-      <a class="active" href="soleplate.html">Soleplate</a>
-    </nav>
+    <div class="customizer-header-bar">
+      <nav class="config-tabs" aria-label="Boot component tabs">
+        <a href="customizer.html">Upper</a>
+        <a class="active" href="soleplate.html">Soleplate</a>
+      </nav>
+      <p class="customizer-step-hint">Step 2 of 2 &mdash; Configure Pitch Surface, Stud Profile &amp; Plate Color</p>
+    </div>
 
     <section class="customizer-layout">
 
+      <!-- LEFT COLUMN: CONTROLS -->
       <section class="options-panel">
         <div class="option-switcher">
           <button class="arrow-button previous" type="button"
@@ -70,14 +74,16 @@
         <div class="picture-grid"></div>
       </section>
 
+      <!-- CENTER COLUMN: 3D STAGE -->
       <section class="boot-preview">
-        <div id="webgl-container"
-          style="width: 100%; height: 420px; position: relative;">
+        <div class="webgl-stage">
+          <span class="stage-badge">3D Interactive Studio &bull; Drag to Rotate</span>
+          <div id="webgl-container"></div>
         </div>
-
-        <p>Your custom Hutema boot</p>
+        <p class="boot-preview-caption">Your custom Hutema boot</p>
       </section>
 
+      <!-- RIGHT COLUMN: BUILD SUMMARY & ACTIONS -->
       <aside class="custom-boot-card">
         <h2>Custom Boot</h2>
         <hr>
@@ -122,11 +128,11 @@
 
         <hr>
 
-        <button type="button" id="save-boot-btn" class="save-design-btn" style="margin-top: 0;">
+        <button type="button" id="save-boot-btn" class="save-design-btn">
           Confirm &amp; Save Design
         </button>
 
-        <button type="button" id="add-to-cart-btn" class="start-button" style="width: 100%; min-width: 0; font-size: 0.95rem; padding: 13px 16px; border: 2px solid var(--black); cursor: pointer; margin-top: 10px;">
+        <button type="button" id="add-to-cart-btn" class="start-button customizer-cart-btn">
           Add to Cart &mdash; $240
         </button>
         <p id="save-boot-status" class="save-status-msg"></p>

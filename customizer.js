@@ -59,7 +59,7 @@ let current = 0;
 
 
 /* =========================================
-   2. PERSISTENT STORAGE
+2. PERSISTENT STORAGE
    ========================================= */
 
 function getStoredSelections() {
@@ -124,7 +124,7 @@ function saveSelections() {
 
 
 /* =========================================
-   3. 3D WEBGL ENGINE SETUP
+3. 3D WEBGL ENGINE SETUP
    ========================================= */
 
 let scene, camera, renderer, controls;
@@ -149,8 +149,8 @@ function init3D() {
     1000
   );
 
-  // Position camera starting at max zoom distance
-  camera.position.set(2, 1.5, 3).normalize().multiplyScalar(5.0);
+  // Full-frame starting distance where the entire cleat stays inside the stage
+  camera.position.set(2, 1.5, 3).normalize().multiplyScalar(3.6);
 
   renderer = new THREE.WebGLRenderer({
     antialias: true,
@@ -187,8 +187,8 @@ function init3D() {
     if (controls) {
       controls.enableDamping = true;
       controls.dampingFactor = 0.05;
-      controls.minDistance = 1.0;
-      controls.maxDistance = 3.5;
+      controls.minDistance = 1.2;
+      controls.maxDistance = 4.2;
     }
   } catch (e) {
     console.warn("OrbitControls failed to initialize:", e);
@@ -196,8 +196,8 @@ function init3D() {
 
   // Create parent container for the combined cleat
   cleatGroup = new THREE.Group();
-  cleatGroup.position.set(0, -0.15, 0);
-  cleatGroup.scale.set(1.1, 1.1, 1.1);
+  cleatGroup.position.set(0, -0.14, 0);
+  cleatGroup.scale.set(1.0, 1.0, 1.0);
   scene.add(cleatGroup);
 
   loadedUpperPath = "";
@@ -318,7 +318,7 @@ function animate() {
 
 
 /* =========================================
-   4. INDEPENDENT COLOR APPLICATION
+4. INDEPENDENT COLOR APPLICATION
    ========================================= */
 
 function applyColors() {
@@ -347,7 +347,7 @@ function update3DModel() {
 
 
 /* =========================================
-   5. COLOR PICKER SWATCHES
+5. COLOR PICKER SWATCHES
    ========================================= */
 
 function createColorPicker() {
@@ -434,7 +434,7 @@ function createColorPicker() {
 
 
 /* =========================================
-   6. SUMMARY REPORT PANEL
+6. SUMMARY REPORT PANEL
    ========================================= */
 
 function createReport() {
@@ -490,7 +490,7 @@ function updateReport() {
 
 
 /* =========================================
-   7. RENDER CUSTOMIZER CONTROLS
+7. RENDER CUSTOMIZER CONTROLS
    ========================================= */
 
 function render() {
@@ -540,7 +540,7 @@ function render() {
 
 
 /* =========================================
-   8. EVENT LISTENERS & INITIALIZATION
+8. EVENT LISTENERS & INITIALIZATION
    ========================================= */
 
 const prevBtn = document.querySelector(".previous");
