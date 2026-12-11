@@ -333,7 +333,7 @@
         saveCart([]);
         renderCartPage();
         if (checkoutStatus) {
-          checkoutStatus.textContent = "Order placed! Your custom Hutema boots are queued for production.";
+          checkoutStatus.textContent = "Your order has been placed, but no real boots are in production yet!";
         }
       });
     }
@@ -348,34 +348,38 @@
 
   const loginForm = document.getElementById("login-form");
   const signupForm = document.getElementById("signup-form");
+  const loginPasswordInput = document.getElementById("login-password");
   const signupPasswordInput = document.getElementById("signup-password");
   const authTitle = document.getElementById("auth-page-title");
   const authSubtitle = document.getElementById("auth-page-subtitle");
   const authMessage = document.getElementById("auth-message");
 
   function checkPasswordConstraints(password) {
+    const hasMinLength = password.length >= 7;
     const hasCapital = /[A-Z]/.test(password);
-    const digitMatches = password.match(/\d/g) || [];
-    const hasSevenDigits = digitMatches.length >= 7;
     const hasSpecialChar = /[^A-Za-z0-9]/.test(password);
 
     return {
+      hasMinLength,
       hasCapital,
-      hasSevenDigits,
       hasSpecialChar,
-      valid: hasCapital && hasSevenDigits && hasSpecialChar
+      valid: hasMinLength && hasCapital && hasSpecialChar
     };
   }
 
-  function updatePasswordChecklist(password) {
-    const { hasCapital, hasSevenDigits, hasSpecialChar } = checkPasswordConstraints(password);
-    document.getElementById("rule-capital")?.classList.toggle("valid", hasCapital);
-    document.getElementById("rule-digits")?.classList.toggle("valid", hasSevenDigits);
-    document.getElementById("rule-special")?.classList.toggle("valid", hasSpecialChar);
+  function updatePasswordChecklist(password, prefix = "") {
+    const { hasMinLength, hasCapital, hasSpecialChar } = checkPasswordConstraints(password);
+    document.getElementById(`${prefix}rule-length`)?.classList.toggle("valid", hasMinLength);
+    document.getElementById(`${prefix}rule-capital`)?.classList.toggle("valid", hasCapital);
+    document.getElementById(`${prefix}rule-special`)?.classList.toggle("valid", hasSpecialChar);
   }
 
+  loginPasswordInput?.addEventListener("input", () => {
+    updatePasswordChecklist(loginPasswordInput.value, "login-");
+  });
+
   signupPasswordInput?.addEventListener("input", () => {
-    updatePasswordChecklist(signupPasswordInput.value);
+    updatePasswordChecklist(signupPasswordInput.value, "");
   });
 
   function showMessage(text, isError = true) {
@@ -393,13 +397,14 @@
       document.title = "Create Account | Hutema";
       authTitle.textContent = "Create Account";
       authSubtitle.textContent = "Create a Hutema locker to save and revisit your custom boot builds.";
-      updatePasswordChecklist(signupPasswordInput?.value || "");
+      updatePasswordChecklist(signupPasswordInput?.value || "", "");
     } else {
       signupForm.hidden = true;
       loginForm.hidden = false;
       document.title = "Log In | Hutema";
       authTitle.textContent = "Log In";
       authSubtitle.textContent = "Sign in to access your saved custom boot designs.";
+      updatePasswordChecklist(loginPasswordInput?.value || "", "login-");
     }
   }
 
@@ -504,9 +509,9 @@
 
     const check = checkPasswordConstraints(password);
     if (!check.valid) {
-      updatePasswordChecklist(password);
+      updatePasswordChecklist(password, "");
       showMessage(
-        "Password must include at least 1 capital letter, 7 digits, and 1 special character."
+        "Password must be at least 7 characters long and include at least 1 capital letter and 1 special character."
       );
       return;
     }
@@ -526,7 +531,16 @@
   loginForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const email = document.getElementById("login-email").value.trim().toLowerCase();
-    const password = document.getElementById("login-password").value;
+    const password = loginPasswordInput.value;
+
+    const check = checkPasswordConstraints(password);
+    if (!check.valid) {
+      updatePasswordChecklist(password, "login-");
+      showMessage(
+        "Password must be at least 7 characters long and include at least 1 capital letter and 1 special character."
+      );
+      return;
+    }
 
     const users = getUsers();
     const user = users[email];

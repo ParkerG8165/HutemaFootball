@@ -63,7 +63,20 @@
           <input type="email" id="login-email" required placeholder="you@example.com">
 
           <label for="login-password">Password</label>
-          <input type="password" id="login-password" required placeholder="Enter your password">
+          <input
+            type="password"
+            id="login-password"
+            required
+            minlength="7"
+            placeholder="Enter your password"
+            style="margin-bottom: 10px;"
+          >
+
+          <ul class="password-rules" id="login-password-rules" aria-live="polite">
+            <li id="login-rule-length">At least 7 total characters</li>
+            <li id="login-rule-capital">At least 1 capital letter (A&ndash;Z)</li>
+            <li id="login-rule-special">At least 1 special character (!@#$%^&amp;*)</li>
+          </ul>
 
           <button type="submit" class="start-button auth-submit">Log In</button>
 
@@ -86,14 +99,14 @@
             type="password"
             id="signup-password"
             required
-            minlength="9"
+            minlength="7"
             placeholder="Create a password"
             style="margin-bottom: 10px;"
           >
 
           <ul class="password-rules" id="password-rules" aria-live="polite">
+            <li id="rule-length">At least 7 total characters</li>
             <li id="rule-capital">At least 1 capital letter (A&ndash;Z)</li>
-            <li id="rule-digits">At least 7 digits (0&ndash;9)</li>
             <li id="rule-special">At least 1 special character (!@#$%^&amp;*)</li>
           </ul>
 
